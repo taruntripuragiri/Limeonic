@@ -271,7 +271,7 @@ composeCompiler {
 val sentryAuthToken = providers.environmentVariable("SENTRY_AUTH_TOKEN").filter(String::isNotBlank)
 val appVersion = providers.gradleProperty("appVersion").get()
 // Match isCrashReportingAvailable. Nightlies never initialize Sentry.
-val includeCrashReporting = '+' !in appVersion
+val includeCrashReporting = false // Limeonic has no Sentry project; upstream enables it when the version has no '+'.
 val bundledLanguageXmlFactory =
     XMLInputFactory.newInstance().apply {
         setProperty(XMLInputFactory.SUPPORT_DTD, false)
@@ -366,10 +366,10 @@ android {
     }
 
     defaultConfig {
-        applicationId = "com.metrolist.music"
+        applicationId = "com.tarun.limeonic"
         minSdk = 24
         targetSdk = 37
-        versionCode = 158
+        versionCode = 1
         versionName = appVersion
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
