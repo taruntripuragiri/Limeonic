@@ -1,4 +1,10 @@
-# Limeonic
+<p align="center">
+  <img src="shared/src/commonMain/composeResources/drawable/logo.png" width="120" alt="Limeonic logo" />
+</p>
+
+<h1 align="center">Limeonic</h1>
+
+<p align="center">A lime YouTube Music client for Android</p>
 
 <p align="center">
   <a href="https://github.com/taruntripuragiri/Limeonic/releases"><img src="https://img.shields.io/github/v/release/taruntripuragiri/Limeonic?style=for-the-badge&labelColor=0d1117" alt="Latest release" /></a>
@@ -11,12 +17,14 @@ Version 0.1.0 is based on Metrolist v14.2.1. Non-UI fixes from newer Metrolist r
 
 ## Screenshots
 
-<p align="center">
-  <img src="docs/screenshots/home.jpg" width="23%" alt="Home" />
-  <img src="docs/screenshots/search.jpg" width="23%" alt="Search" />
-  <img src="docs/screenshots/library.jpg" width="23%" alt="Library" />
-  <img src="docs/screenshots/now-playing.jpg" width="23%" alt="Now Playing" />
-</p>
+<table align="center">
+  <tr>
+    <td align="center"><img src="docs/screenshots/home.jpg" width="220" alt="Home" /><br /><b>Home</b></td>
+    <td align="center"><img src="docs/screenshots/search.jpg" width="220" alt="Search" /><br /><b>Search</b></td>
+    <td align="center"><img src="docs/screenshots/library.jpg" width="220" alt="Library" /><br /><b>Library</b></td>
+    <td align="center"><img src="docs/screenshots/now-playing.jpg" width="220" alt="Now Playing" /><br /><b>Now Playing</b></td>
+  </tr>
+</table>
 
 ## Features
 
