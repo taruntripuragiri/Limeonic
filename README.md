@@ -1,8 +1,33 @@
 # Limeonic
 
+<p align="center">
+  <a href="https://github.com/taruntripuragiri/Limeonic/releases"><img src="https://img.shields.io/github/v/release/taruntripuragiri/Limeonic?style=for-the-badge&labelColor=0d1117" alt="Latest release" /></a>
+  <a href="https://github.com/taruntripuragiri/Limeonic/blob/main/LICENSE"><img src="https://img.shields.io/github/license/taruntripuragiri/Limeonic?style=for-the-badge&labelColor=0d1117" alt="License" /></a>
+</p>
+
 Limeonic is a separate Android YouTube Music client with its own package (`com.tarun.limeonic`), lime/Poppins identity, and signing key, built on the Metrolist engine. It is a personal fork for friends and public testing — not affiliated with YouTube or Google.
 
 Version 0.1.0 is based on Metrolist v14.2.1. Non-UI fixes from newer Metrolist releases are synced into Limeonic releases by hand; see [UPSTREAM_SYNC.md](UPSTREAM_SYNC.md) for how syncs work.
+
+## Screenshots
+
+<p align="center">
+  <img src="docs/screenshots/home.jpg" width="23%" alt="Home" />
+  <img src="docs/screenshots/search.jpg" width="23%" alt="Search" />
+  <img src="docs/screenshots/library.jpg" width="23%" alt="Library" />
+  <img src="docs/screenshots/now-playing.jpg" width="23%" alt="Now Playing" />
+</p>
+
+## Features
+
+- **Home, Search and Library** for songs, albums, artists, playlists and podcasts, with Speed Dial shortcuts to your recent favourites
+- **Background playback** with a mini-player, queue and shuffle/repeat controls
+- **Downloads** for offline listening, plus liked, cached and uploaded songs in your library
+- **Synced lyrics** view while a track plays
+- **Android Auto** support and **Listen Together** sessions for shared playback
+- **Backup and restore** of settings and library data
+
+The custom Limeonic interface is being built screen by screen; v0.1.0 ships the current interface with the Limeonic theme applied.
 
 ## Download
 
