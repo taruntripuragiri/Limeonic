@@ -240,11 +240,11 @@ data class AboutCommunityLink(
 
 val aboutCommunityLinks: List<AboutCommunityLink> =
     listOf(
-        AboutCommunityLink(AboutCommunityLinkKind.REPOSITORY, "https://github.com/Tarun450/Limeonic"),
+        AboutCommunityLink(AboutCommunityLinkKind.REPOSITORY, "https://github.com/taruntripuragiri/Limeonic"),
     )
 
 val aboutLicenseLink: AboutCommunityLink =
-    AboutCommunityLink(AboutCommunityLinkKind.LICENSE, "https://github.com/Tarun450/Limeonic/blob/main/LICENSE")
+    AboutCommunityLink(AboutCommunityLinkKind.LICENSE, "https://github.com/taruntripuragiri/Limeonic/blob/main/LICENSE")
 
 data class AboutScreenText(
     val title: String,
