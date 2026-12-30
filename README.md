@@ -1,3 +1,11 @@
+# Limeonic
+
+Limeonic is a separate Android YouTube Music client with its own lime/Poppins interface, built on the Metrolist engine (GPLv3). Version 0.1.0 is based on Metrolist v14.2.1. Non-UI fixes from new Metrolist releases are synced into Limeonic releases; see [UPSTREAM_SYNC.md](UPSTREAM_SYNC.md). Downloads are published on GitHub Releases.
+
+Upstream project: https://github.com/MetrolistGroup/Metrolist — the original Metrolist README follows.
+
+---
+
 <div style="display: flex; gap: 1rem;">
   <img src="fastlane/metadata/android/en-US/images/icon.png" alt="Metrolist app icon" width="200" height="200" />
   <div>
