@@ -11,6 +11,10 @@
   <a href="https://github.com/taruntripuragiri/Limeonic/blob/main/LICENSE"><img src="https://img.shields.io/github/license/taruntripuragiri/Limeonic?style=for-the-badge&labelColor=0d1117" alt="License" /></a>
 </p>
 
+<p align="center">
+  <a href="https://github.com/taruntripuragiri/Limeonic/releases/latest/download/Limeonic.apk"><img src="https://img.shields.io/badge/Download_for_Android-Limeonic-65a30d?style=for-the-badge&labelColor=0d1117" alt="Download Limeonic for Android" /></a>
+</p>
+
 Limeonic is a separate Android YouTube Music client with its own package (`com.tarun.limeonic`), lime/Poppins identity, and signing key, built on the Metrolist engine. It is a personal fork for friends and public testing — not affiliated with YouTube or Google.
 
 Version 0.1.0 is based on Metrolist v14.2.1. Non-UI fixes from newer Metrolist releases are synced into Limeonic releases by hand; see [UPSTREAM_SYNC.md](UPSTREAM_SYNC.md) for how syncs work.
@@ -39,7 +43,7 @@ The custom Limeonic interface is being built screen by screen; v0.1.0 ships the 
 
 ## Download
 
-Grab the signed APK from [GitHub Releases](https://github.com/taruntripuragiri/Limeonic/releases) and sideload it (allow installs from unknown sources when prompted). Updates appear as new releases; Obtainium can track this repository if you prefer automatic update checks.
+Grab the signed APK directly from [the latest-release download link](https://github.com/taruntripuragiri/Limeonic/releases/latest/download/Limeonic.apk) (or browse [GitHub Releases](https://github.com/taruntripuragiri/Limeonic/releases)) and sideload it (allow installs from unknown sources when prompted). Updates appear as new releases; Obtainium can track this repository if you prefer automatic update checks.
 
 ## Building
 
