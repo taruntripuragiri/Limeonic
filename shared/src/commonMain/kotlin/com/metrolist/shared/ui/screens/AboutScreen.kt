@@ -237,39 +237,6 @@ fun AboutScreen(
                 onOpenLink = openCommunityLink,
             )
 
-            CollaboratorsList(
-                contributors = listOf(AboutContributors.lead),
-                text = text,
-                title = text.creatorSection,
-                avatarSize = 64.dp,
-                colorScheme = colorScheme,
-                onContributorClick = { selectedContributor = it },
-                onContributorLongClick = onContributorLongClick,
-            )
-
-            CollaboratorsList(
-                contributors = AboutContributors.leads,
-                text = text,
-                title = text.leadsSection,
-                avatarSize = 64.dp,
-                colorScheme = colorScheme,
-                onContributorClick = { selectedContributor = it },
-                onContributorLongClick = onContributorLongClick,
-            )
-
-            CollaboratorsList(
-                contributors = AboutContributors.collaborators,
-                text = text,
-                colorScheme = colorScheme,
-                onContributorClick = { contributor ->
-                    val unlockedNow = isShowProfile(contributor) && handleShowProfileClick()
-                    if (!unlockedNow) {
-                        selectedContributor = contributor
-                    }
-                },
-                onContributorLongClick = onContributorLongClick,
-            )
-
             Text(
                 text = text.licenseDescription,
                 style = MaterialTheme.typography.bodyMedium,
@@ -281,14 +248,6 @@ fun AboutScreen(
                         .clip(MaterialTheme.shapes.medium)
                         .clickable(role = Role.Button, onClickLabel = text.license) { openCommunityLink(aboutLicenseLink) }
                         .padding(16.dp),
-            )
-
-            Text(
-                text = stringResource(Res.string.stands_with_palestine),
-                style = MaterialTheme.typography.labelLarge,
-                fontWeight = FontWeight.Bold,
-                textAlign = TextAlign.Center,
-                color = colorScheme.onSurfaceVariant,
             )
         }
     }

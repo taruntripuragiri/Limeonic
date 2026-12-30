@@ -49,8 +49,7 @@ internal object SupportPromptSchedule {
     private var dueThisLaunch: Boolean? = null
 
     /** Counts one app launch per process and reports whether the prompt is due. */
-    fun claimLaunch(settings: Settings = Settings.shared): Boolean =
-        !settings.supportPromptDismissed && (dueThisLaunch ?: isDue(settings).also { dueThisLaunch = it })
+    fun claimLaunch(settings: Settings = Settings.shared): Boolean = false // Limeonic does not show the upstream support prompt.
 
     fun dismissForLaunch() {
         dueThisLaunch = false
