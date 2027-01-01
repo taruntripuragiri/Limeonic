@@ -1,49 +1,49 @@
-<p align="center">
-  <img src="shared/src/commonMain/composeResources/drawable/logo.png" width="120" alt="Limeonic logo" />
-</p>
+<div align="center">
 
-<h1 align="center">Limeonic</h1>
+<img src="shared/src/commonMain/composeResources/drawable/logo.png" width="110" alt="Limeonic logo">
 
-<p align="center">A lime YouTube Music client for Android</p>
+# Limeonic
 
-<p align="center">
-  <a href="https://github.com/taruntripuragiri/Limeonic/releases"><img src="https://img.shields.io/github/v/release/taruntripuragiri/Limeonic?style=for-the-badge&labelColor=0d1117" alt="Latest release" /></a>
-  <a href="https://github.com/taruntripuragiri/Limeonic/blob/main/LICENSE"><img src="https://img.shields.io/github/license/taruntripuragiri/Limeonic?style=for-the-badge&labelColor=0d1117" alt="License" /></a>
-</p>
+**Your YouTube Music, in lime.**<br>
+A separate Android client built on the Metrolist engine — its own package, icon, signing key and theme. Not affiliated with YouTube or Google.
 
-<p align="center">
-  <a href="https://github.com/taruntripuragiri/Limeonic/releases/latest/download/Limeonic.apk"><img src="https://img.shields.io/badge/Download_for_Android-Limeonic-65a30d?style=for-the-badge&labelColor=0d1117" alt="Download Limeonic for Android" /></a>
-</p>
+<img src="docs/screenshots/home.jpg" width="31%" alt="Home">
+<img src="docs/screenshots/search.jpg" width="31%" alt="Search results">
+<img src="docs/screenshots/now-playing.jpg" width="31%" alt="Now Playing">
 
-Limeonic is a separate Android YouTube Music client with its own package (`com.tarun.limeonic`), lime/Poppins identity, and signing key, built on the Metrolist engine. It is a personal fork for friends and public testing — not affiliated with YouTube or Google.
+<br><br>
 
-Version 0.1.0 is based on Metrolist v14.2.1. Non-UI fixes from newer Metrolist releases are synced into Limeonic releases by hand; see [UPSTREAM_SYNC.md](UPSTREAM_SYNC.md) for how syncs work.
+<a href="https://github.com/taruntripuragiri/Limeonic/releases/latest/download/Limeonic.apk"><img src="docs/download.svg" width="300" alt="Download"></a>
 
-## Screenshots
+Android 7.0 or newer
 
-<table align="center">
-  <tr>
-    <td align="center"><img src="docs/screenshots/home.jpg" width="220" alt="Home" /><br /><b>Home</b></td>
-    <td align="center"><img src="docs/screenshots/search.jpg" width="220" alt="Search" /><br /><b>Search</b></td>
-    <td align="center"><img src="docs/screenshots/library.jpg" width="220" alt="Library" /><br /><b>Library</b></td>
-    <td align="center"><img src="docs/screenshots/now-playing.jpg" width="220" alt="Now Playing" /><br /><b>Now Playing</b></td>
-  </tr>
+<table>
+<tr><td width="56" align="center"><b>1.</b></td><td><b>Install the app</b><br>Tap Download, then open the <code>Limeonic.apk</code> file. If your phone asks, let your browser install apps.</td></tr>
+<tr><td width="56" align="center"><b>2.</b></td><td><b>Open Limeonic</b><br>It starts fresh — no account needed just to listen. Sign in with your Google account later if you want your own playlists and likes.</td></tr>
+<tr><td width="56" align="center"><b>3.</b></td><td><b>Press play</b><br>Search any song, artist or podcast, and keep listening in the background while you use other apps.</td></tr>
 </table>
 
-## Features
+<br>
 
-- **Home, Search and Library** for songs, albums, artists, playlists and podcasts, with Speed Dial shortcuts to your recent favourites
-- **Background playback** with a mini-player, queue and shuffle/repeat controls
-- **Downloads** for offline listening, plus liked, cached and uploaded songs in your library
-- **Synced lyrics** view while a track plays
-- **Android Auto** support and **Listen Together** sessions for shared playback
-- **Backup and restore** of settings and library data
+## Your songs, offline too
 
-The custom Limeonic interface is being built screen by screen; v0.1.0 ships the current interface with the Limeonic theme applied.
+Liked songs, downloaded tracks, cached and uploaded songs — your whole library in one place.
+
+<img src="docs/screenshots/library.jpg" width="31%" alt="Library">
+
+<br>
+
+## Made to keep playing
+
+Background playback with a mini-player and queue, synced lyrics while a track plays, downloads for offline listening, Android Auto on the road, Listen Together for shared sessions, and backup and restore when you change phones.
+
+The custom Limeonic interface is being built screen by screen; v0.1.0 ships the current interface with the Limeonic theme applied. Non-UI fixes from newer Metrolist releases are synced in by hand — see [UPSTREAM_SYNC.md](UPSTREAM_SYNC.md).
+
+</div>
 
 ## Download
 
-Grab the signed APK directly from [the latest-release download link](https://github.com/taruntripuragiri/Limeonic/releases/latest/download/Limeonic.apk) (or browse [GitHub Releases](https://github.com/taruntripuragiri/Limeonic/releases)) and sideload it (allow installs from unknown sources when prompted). Updates appear as new releases; Obtainium can track this repository if you prefer automatic update checks.
+The button above always points to the newest release. You can also browse [all releases](https://github.com/taruntripuragiri/Limeonic/releases), or track this repository in Obtainium if you prefer automatic update checks.
 
 ## Building
 
@@ -53,6 +53,10 @@ Standard Android/Gradle toolchain (see [docs/development.md](docs/development.md
 .\gradlew.bat :androidApp:assembleStandardRelease
 ```
 
-## Credits and license
+## Thanks
 
-Limeonic is licensed under GPL-3.0 (see [LICENSE](LICENSE)). Based on [Metrolist](https://github.com/MetrolistGroup/Metrolist) by MetrolistGroup. Using a third-party client to access YouTube Music may violate YouTube's Terms of Service; use at your own risk.
+- [Metrolist](https://github.com/MetrolistGroup/Metrolist) by MetrolistGroup — the engine Limeonic is built on
+
+## License
+
+Limeonic is free software under the [GNU General Public License, version 3](LICENSE). You may use, study, change and share it; if you share a changed version, share its source under the same license. It comes with no warranty. Using a third-party client to access YouTube Music may violate YouTube's Terms of Service; use at your own risk.
