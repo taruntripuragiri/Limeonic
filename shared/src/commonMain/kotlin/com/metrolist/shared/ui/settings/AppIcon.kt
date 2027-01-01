@@ -99,7 +99,23 @@ enum class AppIcon(
         ): List<AppIcon> {
             val today = Clock.System.todayIn(TimeZoneContext.System.currentTimeZone())
             val restricted = if (regionRestricted) setOf(PRIDE_SPECIAL, PRIDE_SPECTRUM) else emptySet()
-            return entries.filter { it !in restricted && (it == selected || it.isInSeason(today)) }
+            // Legacy Metrolist icons are no longer offered; they stay in the enum so saved preferences for them still resolve.
+            val removed =
+                setOf(
+                    CHRISTMAS,
+                    PALESTINE,
+                    PALESTINE_KEFFIYEH_SOFT,
+                    PALESTINE_KEFFIYEH_GRAY,
+                    PALESTINE_KEFFIYEH_CLASSIC,
+                    PALESTINE_PLAIN,
+                    PALESTINE_WHITE,
+                    PALESTINE_FLAG,
+                    PRIDE_SPECIAL,
+                    PRIDE_SPECTRUM,
+                    TRAIN_BLACK,
+                    TRAIN_WHITE,
+                )
+            return entries.filter { it !in restricted && it !in removed && (it == selected || it.isInSeason(today)) }
         }
     }
 }
