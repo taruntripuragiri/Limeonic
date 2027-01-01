@@ -1,3 +1,15 @@
+---v0.1.1
+# Living Waveform icons
+
+Limeonic gets its new waveform identity across the launcher, picker, store, desktop and TV artwork, with refreshed library covers.
+
+## Highlights
+- All 23 refreshed app icons, selectable from Settings → Appearance → App icon on Android and iOS
+- Legacy Christmas, Palestine, Pride and Train icons removed from the picker
+- Metro mode player track is now a wave line with a waveform playhead
+
+Full changelog: https://github.com/taruntripuragiri/Limeonic/compare/v0.1.0...v0.1.1
+
 ---v14.2.1
 # Winter SMP and Mix
 The Metrolist Winter SMP launches on December 26 around 12:00 UTC. Join on [Discord](https://dsc.gg/metrolist).

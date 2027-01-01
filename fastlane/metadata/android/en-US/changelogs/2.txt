@@ -1,0 +1,1 @@
+Limeonic 0.1.1 brings the Living Waveform identity: refreshed app icons (23 selectable in Settings), library covers and artwork, legacy icons removed from the picker, and a wavy Metro player track with a waveform playhead.
