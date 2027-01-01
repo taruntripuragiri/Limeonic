@@ -1,20 +1,19 @@
 #!/usr/bin/env python3
 """
 Generate installer icon files (logo.png, logo.ico, logo.icns) from the
-raw white-on-transparent logo, composited onto a coloured circle background
-that matches the app's default dynamic icon (DefaultThemeColor = #000000).
+Limeonic waveform logo, composited onto the near-black circle background that
+matches the app's default launcher icon (#0A0F0D + lime #B5E048).
 
 Usage:
   python3 scripts/gen_icons.py
 
-Inputs  (from desktopApp/src/desktopMain/resources/):
-  logo.svg  — rendered via cairosvg when available (best quality)
-  logo.png  — fallback; must be the raw white-on-transparent version from git
+Inputs:
+  logo.svg  — brand master reference (the waveform shape below matches it)
 
 Outputs (written to the same resources directory):
-  logo.png  — 512×512 coloured circle + white M  (Linux .deb / .rpm / AppImage)
-  logo.ico  — multi-size ICO                      (Windows .msi)
-  logo.icns — macOS icon bundle via iconutil       (macOS .dmg, macOS only)
+  logo.png  — 512×512 circle + lime waveform  (Linux .deb / .rpm / AppImage)
+  logo.ico  — multi-size ICO                    (Windows .msi)
+  logo.icns — macOS icon bundle via iconutil    (macOS .dmg, macOS only)
 """
 
 import os
@@ -23,57 +22,43 @@ import platform
 import subprocess
 import tempfile
 from pathlib import Path
-from io import BytesIO
 
 REPO_ROOT = Path(__file__).parent.parent
 RESOURCES = REPO_ROOT / "desktopApp" / "src" / "desktopMain" / "resources"
 
-ICON_COLOR = (0x00, 0x00, 0x00, 255)
+ICON_COLOR = (0x0A, 0x0F, 0x0D, 255)
+GLYPH_COLOR = (0xB5, 0xE0, 0x48, 255)
 
 ICO_SIZES = [16, 32, 48, 64, 128, 256]
 
-# Cache the source logo before generated icons overwrite it.
-_original_png_bytes: bytes = (RESOURCES / "logo.png").read_bytes()
-
-
-def render_svg_to_rgba(size: int) -> "Image.Image":
-    """Render logo.svg to a transparent RGBA image at the given size."""
-    from PIL import Image
-
-    svg_path = RESOURCES / "logo.svg"
-
-    try:
-        import cairosvg  # type: ignore
-        png_bytes = cairosvg.svg2png(
-            url=str(svg_path),
-            output_width=size,
-            output_height=size,
-        )
-        return Image.open(BytesIO(png_bytes)).convert("RGBA")
-    except Exception:
-        pass
-
-    img = Image.open(BytesIO(_original_png_bytes)).convert("RGBA")
-    if img.size != (size, size):
-        img = img.resize((size, size), Image.LANCZOS)
-    return img
+# Waveform master in a 1000-unit viewport: (center x, height).
+WAVEFORM = [(280, 240), (390, 350), (500, 500), (610, 350), (720, 240)]
+WAVEFORM_BAR_WIDTH = 72
+WAVEFORM_CENTER_Y = 500
 
 
 def make_icon(canvas: int) -> "Image.Image":
-    """Coloured circle + white logo at 55 % scale, on a transparent canvas."""
+    """Near-black circle + lime waveform filling about 62 % of the canvas."""
     from PIL import Image, ImageDraw
 
-    bg = Image.new("RGBA", (canvas, canvas), (0, 0, 0, 0))
+    supersample = 4 if canvas <= 256 else 2
+    size = canvas * supersample
+    bg = Image.new("RGBA", (size, size), (0, 0, 0, 0))
     draw = ImageDraw.Draw(bg)
-    draw.ellipse([0, 0, canvas - 1, canvas - 1], fill=ICON_COLOR)
+    draw.ellipse([0, 0, size - 1, size - 1], fill=ICON_COLOR)
 
-    logo_px = int(canvas * 0.55)
-    logo = render_svg_to_rgba(logo_px)
-
-    ox = (canvas - logo_px) // 2
-    oy = (canvas - logo_px) // 2
-    bg.paste(logo, (ox, oy), logo)
-    return bg
+    scale = size * 1.24 / 1000.0
+    half_w = WAVEFORM_BAR_WIDTH * scale / 2.0
+    cx = cy = size / 2.0
+    for center_x, height in WAVEFORM:
+        x = cx + (center_x - 500) * scale
+        h = height * scale
+        draw.rounded_rectangle(
+            [x - half_w, cy - h / 2.0, x + half_w, cy + h / 2.0],
+            radius=half_w,
+            fill=GLYPH_COLOR,
+        )
+    return bg.resize((canvas, canvas), Image.LANCZOS)
 
 
 

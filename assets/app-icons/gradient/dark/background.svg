@@ -1,3 +1,15 @@
 <svg width="1024" height="1024" viewBox="0 0 1024 1024" fill="none" xmlns="http://www.w3.org/2000/svg">
-<rect width="1024" height="1024" fill="black"/>
+<defs>
+  <linearGradient id="bgDarkBase" x1="512" y1="0" x2="512" y2="1024" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#0A0F0D"/>
+    <stop offset="1" stop-color="#0E1813"/>
+  </linearGradient>
+  <radialGradient id="bgDarkGlow" cx="512" cy="512" r="600" gradientUnits="userSpaceOnUse">
+    <stop stop-color="#B5E048" stop-opacity="0.13"/>
+    <stop offset="0.5" stop-color="#B5E048" stop-opacity="0.045"/>
+    <stop offset="1" stop-color="#B5E048" stop-opacity="0"/>
+  </radialGradient>
+</defs>
+  <rect width="1024" height="1024" fill="url(#bgDarkBase)"/>
+  <rect width="1024" height="1024" fill="url(#bgDarkGlow)"/>
 </svg>

@@ -21,26 +21,52 @@ import androidx.compose.runtime.setValue
 import androidx.compose.ui.Modifier
 import androidx.compose.ui.geometry.CornerRadius
 import androidx.compose.ui.geometry.Offset
-import androidx.compose.ui.geometry.Rect
-import androidx.compose.ui.geometry.RoundRect
 import androidx.compose.ui.geometry.Size
-import androidx.compose.ui.graphics.BlendMode
-import androidx.compose.ui.graphics.Brush
 import androidx.compose.ui.graphics.Color
-import androidx.compose.ui.graphics.FilterQuality
-import androidx.compose.ui.graphics.Paint
 import androidx.compose.ui.graphics.Path
-import androidx.compose.ui.graphics.drawscope.clipPath
+import androidx.compose.ui.graphics.StrokeCap
+import androidx.compose.ui.graphics.drawscope.DrawScope
+import androidx.compose.ui.graphics.drawscope.Stroke
 import androidx.compose.ui.graphics.drawscope.clipRect
-import androidx.compose.ui.graphics.drawscope.translate
-import androidx.compose.ui.graphics.painter.BitmapPainter
 import androidx.compose.ui.layout.onSizeChanged
 import androidx.compose.ui.platform.LocalDensity
 import androidx.compose.ui.unit.dp
-import com.metrolist.shared.generated.resources.Res
-import com.metrolist.shared.generated.resources.metro_train
 import com.metrolist.shared.ui.sound.MetroEasterEggState
-import org.jetbrains.compose.resources.imageResource
+import kotlin.math.max
+import kotlin.math.roundToInt
+
+/** 5-bar waveform mark in a 1000-unit reference, matching the launcher icon geometry. */
+private val WaveformMarkerOffsets = floatArrayOf(-220f, -110f, 0f, 110f, 220f)
+private val WaveformMarkerHeights = floatArrayOf(240f, 350f, 500f, 350f, 240f)
+private const val WAVEFORM_MARKER_BAR_WIDTH = 72f
+private const val WAVEFORM_MARKER_REFERENCE_HEIGHT = 500f
+private const val WAVEFORM_MARKER_ASPECT_RATIO = 512f / 500f
+private val WAVEFORM_MARKER_HEIGHT = 22.dp
+private val WAVEFORM_TRACK_THICKNESS = 4.dp
+private val WAVEFORM_TRACK_AMPLITUDE = 5.dp
+private val WAVEFORM_TRACK_WAVELENGTH = 32.dp
+
+private fun DrawScope.drawWaveformMarker(
+    centerX: Float,
+    centerY: Float,
+    height: Float,
+    color: Color,
+    alpha: Float,
+) {
+    val unit = height / WAVEFORM_MARKER_REFERENCE_HEIGHT
+    val barWidth = WAVEFORM_MARKER_BAR_WIDTH * unit
+    val cornerRadius = CornerRadius(barWidth / 2f)
+    WaveformMarkerOffsets.forEachIndexed { index, offset ->
+        val barHeight = WaveformMarkerHeights[index] * unit
+        drawRoundRect(
+            color = color,
+            topLeft = Offset(centerX + offset * unit - barWidth / 2f, centerY - barHeight / 2f),
+            size = Size(barWidth, barHeight),
+            cornerRadius = cornerRadius,
+            alpha = alpha,
+        )
+    }
+}
 
 @Stable
 class MetroProgressTransitionState {
@@ -65,29 +91,15 @@ internal fun MetroProgress(
     transitionState: MetroProgressTransitionState = remember { MetroProgressTransitionState() },
     modifier: Modifier = Modifier,
 ) {
-    val trainBitmap = imageResource(Res.drawable.metro_train)
-    val trainPainter =
-        remember(trainBitmap) {
-            BitmapPainter(image = trainBitmap, filterQuality = FilterQuality.High)
-        }
-
     val density = LocalDensity.current
     val containerHeight = 48.dp
-    val trainHeight = 22.dp
-    val trackThicknessDp = 4.dp
-    val containerHeightPx = with(density) { containerHeight.toPx() }
-    val trackThicknessPx = with(density) { trackThicknessDp.toPx() }
-    val railTopPx = (containerHeightPx / 2f) - (trackThicknessPx / 2f)
-    val trainHeightPx = with(density) { trainHeight.toPx() }
-    val trainAspectRatio = trainBitmap.width.toFloat() / trainBitmap.height.coerceAtLeast(1).toFloat()
-    val effectiveTrainHeightPx = minOf(trainHeightPx, railTopPx.coerceAtLeast(0f))
-    val effectiveTrainWidthPx = effectiveTrainHeightPx * trainAspectRatio
+    val trackThicknessPx = with(density) { WAVEFORM_TRACK_THICKNESS.toPx() }
+    val waveAmplitudePx = with(density) { WAVEFORM_TRACK_AMPLITUDE.toPx() }
+    val waveWavelengthPx = with(density) { WAVEFORM_TRACK_WAVELENGTH.toPx() }
+    val markerHeightPx = with(density) { WAVEFORM_MARKER_HEIGHT.toPx() }
+    val markerWidthPx = markerHeightPx * WAVEFORM_MARKER_ASPECT_RATIO
 
-    val railPath = remember { Path() }
-    val layerPaint = remember { Paint() }
-    val edgeFadeMaxPx = with(density) { 16.dp.toPx() }
-    val edgeMaskState = remember(edgeFadeMaxPx) { arrayOfNulls<Brush>(1) }
-    val edgeMaskWidth = remember(edgeFadeMaxPx) { floatArrayOf(-1f) }
+    val wavePath = remember { Path() }
 
     LaunchedEffect(isDragging) {
         if (isDragging && transitionState.isTransitioning) {
@@ -124,8 +136,8 @@ internal fun MetroProgress(
                         transitionState.alpha.snapTo(1f)
                     } else if (transitionState.trackWidthPx > 0f) {
                         // Track completion or skip forward: continue forward from current position, exit right, start at 0.0f.
-                        val trainWidthFraction = effectiveTrainWidthPx / transitionState.trackWidthPx
-                        val target = 1.0f + trainWidthFraction
+                        val markerWidthFraction = markerWidthPx / transitionState.trackWidthPx
+                        val target = 1.0f + markerWidthFraction
                         if (startPosition < target) {
                             val distance = (target - startPosition).coerceAtLeast(0.15f)
                             val duration = (distance * 450f).toInt().coerceIn(280, 650)
@@ -177,115 +189,77 @@ internal fun MetroProgress(
                 }
                 p
             }
-        val trainAlpha = if (!isDragging && transitionState.isTransitioning) transitionState.alpha.value else 1f
+        val markerAlpha = if (!isDragging && transitionState.isTransitioning) transitionState.alpha.value else 1f
 
-        val railY = size.height / 2f
+        val centerY = size.height / 2f
         val trackThickness = trackThicknessPx
-
-        // Front nose of train aligns with current playback progress
-        val headX = size.width * currentProgress
-        val safeBuffered = (bufferedFraction().takeIf { it.isFinite() } ?: 0f).coerceIn(0f, 1f)
-        val bufferedX = size.width * safeBuffered
-
         val playedTrackColor = color
         val inactiveTrackColor = color.copy(alpha = 0.28f)
         val bufferedTrackColor = color.copy(alpha = 0.45f)
 
-        // Rail clipped to a single pill so outer ends are rounded and internal segment joins stay flush.
+        val headX = size.width * currentProgress
         val clampedHeadX = headX.coerceIn(0f, size.width)
-        val railTop = railY - trackThickness / 2f
-        railPath.reset()
-        railPath.addRoundRect(
-            RoundRect(
-                left = 0f,
-                top = railTop,
-                right = size.width,
-                bottom = railTop + trackThickness,
-                cornerRadius = CornerRadius(trackThickness / 2f),
-            ),
-        )
+        val safeBuffered = (bufferedFraction().takeIf { it.isFinite() } ?: 0f).coerceIn(0f, 1f)
+        val bufferedX = size.width * safeBuffered
 
-        clipPath(railPath) {
-            // 1. Played track (rail) behind the train
-            if (clampedHeadX > 0f) {
-                drawRect(
-                    color = playedTrackColor,
-                    topLeft = Offset(0f, railTop),
-                    size = Size(clampedHeadX, trackThickness),
-                )
+        // Waveform track: a continuous rounded wave, segmented by progress.
+        val halfStroke = trackThickness / 2f
+        val startX = minOf(halfStroke, size.width / 2f)
+        val endX = maxOf(size.width - halfStroke, startX)
+        val trackLength = endX - startX
+        if (trackLength > 0f) {
+            val amplitude = waveAmplitudePx.coerceAtMost(size.height / 2f - halfStroke)
+            val cycleCount = max(1, (trackLength / waveWavelengthPx).roundToInt())
+            val halfWave = trackLength / (cycleCount * 2f)
+            wavePath.rewind()
+            wavePath.moveTo(startX, centerY)
+            var anchorX = startX
+            var controlY = centerY - amplitude
+            repeat(cycleCount * 2) {
+                wavePath.quadraticTo(anchorX + halfWave / 2f, controlY, anchorX + halfWave, centerY)
+                anchorX += halfWave
+                controlY = if (controlY < centerY) centerY + amplitude else centerY - amplitude
+            }
+            val waveStroke = Stroke(width = trackThickness, cap = StrokeCap.Round)
+
+            fun drawWaveSegment(
+                left: Float,
+                right: Float,
+                tint: Color,
+            ) {
+                if (right <= left) return
+                clipRect(left = left, top = 0f, right = right, bottom = size.height) {
+                    drawPath(path = wavePath, color = tint, style = waveStroke)
+                }
             }
 
-            // 2. Buffered portion ahead of train
+            drawWaveSegment(0f, size.width, inactiveTrackColor)
             if (bufferedX > clampedHeadX) {
-                drawRect(
-                    color = bufferedTrackColor,
-                    topLeft = Offset(clampedHeadX, railTop),
-                    size = Size(bufferedX - clampedHeadX, trackThickness),
-                )
+                drawWaveSegment(clampedHeadX, bufferedX, bufferedTrackColor.copy(alpha = bufferedTrackColor.alpha * markerAlpha))
             }
-
-            // 3. Inactive track ahead of train and buffer
-            val remainingStartX = maxOf(clampedHeadX, bufferedX)
-            if (remainingStartX < size.width) {
-                drawRect(
-                    color = inactiveTrackColor,
-                    topLeft = Offset(remainingStartX, railTop),
-                    size = Size(size.width - remainingStartX, trackThickness),
-                )
+            if (clampedHeadX > 0f) {
+                drawWaveSegment(0f, clampedHeadX, playedTrackColor.copy(alpha = playedTrackColor.alpha * markerAlpha))
             }
         }
 
-        // 4. Train: at 00:00 (headX == 0), body is entirely to the left [-trainWidth, 0] so it is not visible.
-        if (headX > 0f && trainAlpha > 0f && size.width > 0f) {
-            val trainTopY = railTop - effectiveTrainHeightPx
-            val trainLeftX = headX - effectiveTrainWidthPx
-            val edgeFadePx = minOf(edgeFadeMaxPx, size.width / 2f)
-            val needsEdgeFade = trainLeftX < edgeFadePx || headX > size.width - edgeFadePx
-
-            clipRect(left = 0f, top = 0f, right = size.width, bottom = size.height) {
-                if (!needsEdgeFade) {
-                    translate(left = trainLeftX, top = trainTopY) {
-                        with(trainPainter) {
-                            draw(size = Size(effectiveTrainWidthPx, effectiveTrainHeightPx), alpha = trainAlpha)
-                        }
-                    }
+        // 4. Waveform marker, pinned fully inside the track at both ends and sliding out right on track change.
+        if (markerAlpha > 0f && size.width > 0f) {
+            val markerHalfWidth = markerWidthPx / 2f
+            val centerLimit = (size.width - markerHalfWidth).coerceAtLeast(markerHalfWidth)
+            val markerCenterX =
+                if (currentProgress > 1f) {
+                    centerLimit + (currentProgress - 1f) * size.width
                 } else {
-                    if (edgeMaskWidth[0] != size.width || edgeMaskState[0] == null) {
-                        val fadeFraction = (edgeFadePx / size.width).coerceIn(0f, 0.5f)
-                        edgeMaskState[0] =
-                            Brush.horizontalGradient(
-                                0f to Color.Transparent,
-                                fadeFraction to Color.Black,
-                                1f - fadeFraction to Color.Black,
-                                1f to Color.Transparent,
-                                startX = 0f,
-                                endX = size.width,
-                            )
-                        edgeMaskWidth[0] = size.width
-                    }
-                    val edgeMask = edgeMaskState[0]!!
-                    val layerLeft = trainLeftX.coerceIn(0f, size.width)
-                    val layerRight = headX.coerceIn(layerLeft, size.width)
-                    val layerTop = trainTopY.coerceIn(0f, size.height)
-                    val layerBottom = (trainTopY + effectiveTrainHeightPx).coerceIn(layerTop, size.height)
-                    val canvas = drawContext.canvas
-                    canvas.saveLayer(
-                        bounds = Rect(layerLeft, layerTop, layerRight, layerBottom),
-                        paint = layerPaint,
-                    )
-                    translate(left = trainLeftX, top = trainTopY) {
-                        with(trainPainter) {
-                            draw(size = Size(effectiveTrainWidthPx, effectiveTrainHeightPx), alpha = trainAlpha)
-                        }
-                    }
-                    drawRect(
-                        brush = edgeMask,
-                        topLeft = Offset(layerLeft, layerTop),
-                        size = Size(layerRight - layerLeft, layerBottom - layerTop),
-                        blendMode = BlendMode.DstIn,
-                    )
-                    canvas.restore()
+                    headX.coerceIn(markerHalfWidth, centerLimit)
                 }
+            clipRect(left = 0f, top = 0f, right = size.width, bottom = size.height) {
+                drawWaveformMarker(
+                    centerX = markerCenterX,
+                    centerY = centerY,
+                    height = markerHeightPx,
+                    color = playedTrackColor,
+                    alpha = markerAlpha,
+                )
             }
         }
     }
